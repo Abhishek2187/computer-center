@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { ArrowUp, MessageCircle, Navigation, PhoneCall } from 'lucide-react';
-import { centerInfo, mapsUrl } from '../data/centerInfo';
+import { ArrowUp, MessageCircle, MessageSquare, PhoneCall } from 'lucide-react';
+import { centerInfo } from '../data/centerInfo';
 
 export default function QuickBar() {
   const [showTop, setShowTop] = useState(false);
@@ -22,6 +22,10 @@ export default function QuickBar() {
     return () => observer.disconnect();
   }, []);
 
+  const defaultSmsHref = `sms:${centerInfo.phoneTel}?body=${encodeURIComponent(
+    'Hello Sneha di, I would like to inquire about classes at Computer Center.'
+  )}`;
+
   return (
     <>
       {showTop && (
@@ -41,6 +45,10 @@ export default function QuickBar() {
           <PhoneCall size={15} />
           Call
         </a>
+        <a className="mobile-dock-btn" href={defaultSmsHref}>
+          <MessageSquare size={15} />
+          Message
+        </a>
         <a
           className="mobile-dock-btn whatsapp"
           href={`https://wa.me/${centerInfo.whatsappNumber}`}
@@ -49,10 +57,6 @@ export default function QuickBar() {
         >
           <MessageCircle size={15} />
           WhatsApp
-        </a>
-        <a className="mobile-dock-btn" href={mapsUrl} target="_blank" rel="noreferrer">
-          <Navigation size={15} />
-          Map
         </a>
       </div>
     </>

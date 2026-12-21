@@ -7,6 +7,7 @@ import {
   ExternalLink,
   MapPin,
   MessageCircle,
+  MessageSquare,
   Navigation,
   PhoneCall,
   Send,
@@ -26,6 +27,8 @@ const QUICK_PROMPTS = [
   'Looking for B.Com computer subject batch details.',
 ];
 
+const DEFAULT_INQUIRY_NOTE = 'Could you please share upcoming batch timings and admission details?';
+
 export default function Contact() {
   const dispatch = useDispatch();
   const activeCourseId = useSelector((state) => state.ui.activeCourseId);
@@ -37,7 +40,7 @@ export default function Contact() {
   const [selectedCourse, setSelectedCourse] = useState(
     COURSE_OPTIONS[activeCourseId] || COURSE_OPTIONS['class-11-12']
   );
-  const [note, setNote] = useState('');
+  const [note, setNote] = useState(DEFAULT_INQUIRY_NOTE);
   const [copiedKey, setCopiedKey] = useState(null);
   const [satelliteView, setSatelliteView] = useState(false);
   const [mapReady, setMapReady] = useState(false);
@@ -84,14 +87,22 @@ export default function Contact() {
 
   const formattedMessage = [
     'Hello Sneha di,',
-    studentName.trim() ? `My name is ${studentName.trim()}.` : 'I would like to inquire about classes at Computer Center.',
+    studentName.trim()
+      ? `My name is ${studentName.trim()}.`
+      : 'I would like to inquire about classes at Computer Center.',
     `Course: ${selectedCourse}`,
-    note.trim() || 'Could you please share batch timings and admission details?',
+    note.trim() || DEFAULT_INQUIRY_NOTE,
   ].join('\n');
 
+  const smsHref = `sms:${phoneTel}?body=${encodeURIComponent(formattedMessage)}`;
   const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     formattedMessage
   )}`;
+
+  const handleFormSubmit = (event) => {
+    event.preventDefault();
+    window.location.href = smsHref;
+  };
 
   return (
     <section id="contact" className="section reveal-block">
@@ -105,8 +116,8 @@ export default function Contact() {
             Connect With <span className="serif-accent">Computer Center</span>
           </h2>
           <p className="section-lead">
-            Call directly, copy our Ahiritola address, or send a ready-made WhatsApp inquiry in one
-            click.
+            Call directly, message Sneha di’s personal SMS inbox by default, or use WhatsApp
+            anytime.
           </p>
         </div>
 
@@ -118,11 +129,24 @@ export default function Contact() {
                   <PhoneCall size={20} />
                 </span>
                 <div className="info-body">
-                  <p className="info-label">Phone &amp; WhatsApp (Tap to Call)</p>
+                  <p className="info-label">Phone &amp; Personal Message (Tap to Call)</p>
                   <a className="info-phone-link" href={`tel:${phoneTel}`}>
                     {phone}
                   </a>
                   <div className="info-actions">
+                    <a className="copy-pill" href={smsHref}>
+                      <MessageSquare size={14} />
+                      Personal Message
+                    </a>
+                    <a
+                      className="copy-pill"
+                      href={`https://wa.me/${whatsappNumber}`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <MessageCircle size={14} />
+                      WhatsApp
+                    </a>
                     <button
                       type="button"
                       className={`copy-pill ${copiedKey === 'phone' ? 'copied' : ''}`}
@@ -131,15 +155,6 @@ export default function Contact() {
                       {copiedKey === 'phone' ? <Check size={14} /> : <Copy size={14} />}
                       {copiedKey === 'phone' ? 'Number Copied' : 'Copy Number'}
                     </button>
-                    <a
-                      className="copy-pill"
-                      href={`https://wa.me/${whatsappNumber}`}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      <MessageCircle size={14} />
-                      Open WhatsApp
-                    </a>
                   </div>
                 </div>
               </div>
@@ -202,14 +217,12 @@ export default function Contact() {
             <div className="inquiry-header">
               <h3>Quick Admission Inquiry</h3>
               <p>
-                Prepare a neat message for Sneha di—no account or form submission stored online.
+                Default sends directly to Sneha di’s personal message box (SMS)—or choose WhatsApp
+                below.
               </p>
             </div>
 
-            <form
-              className="inquiry-form"
-              onSubmit={(event) => event.preventDefault()}
-            >
+            <form className="inquiry-form" onSubmit={handleFormSubmit}>
               <div className="field-group">
                 <label className="field-label" htmlFor="student-name">
                   Student or Parent Name
@@ -270,14 +283,19 @@ export default function Contact() {
               </div>
 
               <div className="inquiry-actions">
+                <a className="btn btn-pearl" href={smsHref}>
+                  <Send size={16} />
+                  Send Personal Message
+                </a>
+
                 <a
                   className="btn btn-emerald"
                   href={whatsappHref}
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <Send size={16} />
-                  Send via WhatsApp
+                  <MessageCircle size={16} />
+                  Otherwise via WhatsApp
                 </a>
 
                 <button
@@ -292,7 +310,7 @@ export default function Contact() {
 
               <p className="inquiry-note">
                 <ShieldCheck size={14} />
-                100% browser-side: opens WhatsApp directly with your pre-filled text.
+                Default opens Sneha di’s personal SMS message box ({phone}), or use WhatsApp.
               </p>
             </form>
           </div>
