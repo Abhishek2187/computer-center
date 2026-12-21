@@ -23,7 +23,7 @@ export default function App() {
     document.documentElement.setAttribute('data-theme', theme);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'light' ? '#eef2f7' : '#070b14');
+      metaTheme.setAttribute('content', theme === 'light' ? '#e5eaf1' : '#070b14');
     }
   }, [theme]);
 
