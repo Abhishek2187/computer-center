@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Menu, PhoneCall, Terminal, X } from 'lucide-react';
-import { closeMenu, toggleMenu } from '../store/uiSlice';
+import { Menu, Moon, PhoneCall, Sun, Terminal, X } from 'lucide-react';
+import { closeMenu, toggleMenu, toggleTheme } from '../store/uiSlice';
 import { centerInfo, navLinks } from '../data/centerInfo';
 
 export default function Navbar() {
   const dispatch = useDispatch();
   const menuOpen = useSelector((state) => state.ui.menuOpen);
+  const theme = useSelector((state) => state.ui.theme);
   const [activeHref, setActiveHref] = useState('#home');
 
   useEffect(() => {
@@ -33,6 +34,8 @@ export default function Navbar() {
     sections.forEach((sec) => observer.observe(sec));
     return () => observer.disconnect();
   }, []);
+
+  const isLight = theme === 'light';
 
   return (
     <div className="navbar-wrap">
@@ -61,6 +64,16 @@ export default function Navbar() {
         </nav>
 
         <div className="nav-actions">
+          <button
+            type="button"
+            className="icon-btn theme-toggle-btn"
+            onClick={() => dispatch(toggleTheme())}
+            aria-label={isLight ? 'Switch to dark mode' : 'Switch to light mode'}
+            title={isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
+          >
+            {isLight ? <Moon size={16} /> : <Sun size={16} />}
+          </button>
+
           <a
             className="icon-btn nav-call-icon"
             href={`tel:${centerInfo.phoneTel}`}

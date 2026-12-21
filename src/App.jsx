@@ -1,8 +1,10 @@
 import { useEffect } from 'react';
+import { useSelector } from 'react-redux';
 import Navbar from './components/Navbar';
 import FloatingIcons from './components/FloatingIcons';
 import Hero from './components/Hero';
 import HighlightTicker from './components/HighlightTicker';
+import PromoShowcase from './components/PromoShowcase';
 import ToppersShowcase from './components/ToppersShowcase';
 import Courses from './components/Courses';
 import StudentLab from './components/StudentLab';
@@ -15,6 +17,16 @@ import QuickBar from './components/QuickBar';
 import Lightbox from './components/Lightbox';
 
 export default function App() {
+  const theme = useSelector((state) => state.ui.theme);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'light' ? '#eef2f7' : '#070b14');
+    }
+  }, [theme]);
+
   useEffect(() => {
     const blocks = document.querySelectorAll('.reveal-block');
     if (!blocks.length) return undefined;
@@ -48,6 +60,7 @@ export default function App() {
         <main>
           <Hero />
           <HighlightTicker />
+          <PromoShowcase />
           <ToppersShowcase />
           <Courses />
           <StudentLab />
