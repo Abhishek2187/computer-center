@@ -1,37 +1,12 @@
-import { useState } from 'react';
-import { floatingIcons } from '../data/centerInfo';
-
-function FloatingBadge({ item }) {
-  const [failed, setFailed] = useState(false);
-
-  return (
-    <div
-      className="float-badge glass"
-      title={item.name}
-      style={{
-        left: `${item.left}%`,
-        top: `${item.top}%`,
-        animationDuration: `${item.duration}s`,
-        animationDelay: `${item.delay}s`,
-      }}
-    >
-      {failed ? (
-        <span className="float-fallback" style={{ color: item.color }}>
-          {item.label}
-        </span>
-      ) : (
-        <img src={item.icon} alt={item.name} loading="lazy" onError={() => setFailed(true)} />
-      )}
-    </div>
-  );
-}
-
+// Ambient liquid depth background layers so frosted glass cards
+// refract subtle, organic dark-ocean & champagne illumination.
 export default function FloatingIcons() {
   return (
-    <div className="floating-layer" aria-hidden="true">
-      {floatingIcons.map((item) => (
-        <FloatingBadge key={item.name} item={item} />
-      ))}
+    <div className="ambient-canvas" aria-hidden="true">
+      <div className="ambient-grid" />
+      <div className="ambient-orb ambient-orb-1" />
+      <div className="ambient-orb ambient-orb-2" />
+      <div className="ambient-orb ambient-orb-3" />
     </div>
   );
 }

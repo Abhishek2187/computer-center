@@ -10,31 +10,117 @@ export const centerInfo = {
   teacher: {
     name: 'Debalina Mondal',
     nickname: 'Sneha di',
-    role: 'Computer Teacher',
+    role: 'Founder & Computer Teacher',
+    philosophy:
+      'Every topic is taught from first principles with clear, practical examples so students never rely on rote memorization—whether preparing for Class 11–12 board exams or B.Com computer papers.',
     subjects: [
-      { title: 'Computer Application', detail: 'Class 11 & Class 12' },
-      { title: 'Computer-related subject', detail: 'B.Com' },
+      {
+        title: 'Computer Application',
+        detail: 'Class 11 & Class 12',
+        description: 'Concept clarity, practical application, and structured board preparation.',
+      },
+      {
+        title: 'Computer-related Subjects',
+        detail: 'B.Com',
+        description: 'Commerce-aligned IT foundations and everyday practical software mastery.',
+      },
     ],
   },
 
   address: '102, Nimu Goswami Ln, Ahiritola, Beniatola, Kolkata, West Bengal 700005',
+  locality: 'Ahiritola, Beniatola · North Kolkata',
   phone: '+91 98041 84626',
   phoneTel: '+919804184626',
+  whatsappNumber: '919804184626',
 
   courses: [
     {
-      icon: '🖥️',
+      id: 'class-11-12',
+      iconKey: 'monitor',
       title: 'Computer Application',
-      level: 'Class 11 - 12',
+      level: 'Class 11 – 12',
+      badge: 'Higher Secondary',
       description:
         'Lessons that build a clear understanding of computer applications, with theory explained through practical examples.',
+      focusAreas: [
+        'Core Computer Fundamentals & Architecture',
+        'Structured Logic & Problem Solving',
+        'Database Concepts & Practical Queries',
+        'Web Basics & Office Applications',
+        'Written & Practical Exam Readiness',
+      ],
+      outcome: 'Strong conceptual foundation for school, boards, and higher studies.',
     },
     {
-      icon: '📊',
+      id: 'bcom',
+      iconKey: 'spreadsheet',
       title: 'Computer Subjects for B.Com',
       level: 'B.Com',
+      badge: 'Undergraduate Commerce',
       description:
         'Computer-related subjects for commerce students, connecting everyday software skills with their studies.',
+      focusAreas: [
+        'Business Information & IT Systems',
+        'Practical Spreadsheet & Data Handling',
+        'Relational Database Fundamentals',
+        'Document & Presentation Precision',
+        'Semester Exam & Viva Preparation',
+      ],
+      outcome: 'Practical software confidence tailored directly to B.Com coursework.',
+    },
+  ],
+
+  learningPillars: [
+    {
+      iconKey: 'layers',
+      title: 'Step-by-Step Clarity',
+      description:
+        'Difficult ideas are broken into clear, approachable steps so every student keeps pace with confidence.',
+    },
+    {
+      iconKey: 'terminal',
+      title: 'Theory Meets Practice',
+      description:
+        'Classroom concepts are always reinforced with real-world examples and practical demonstrations.',
+    },
+    {
+      iconKey: 'compass',
+      title: 'Personal Mentorship',
+      description:
+        'Direct guidance from Sneha di with focused doubt clearing and supportive batch camaraderie.',
+    },
+    {
+      iconKey: 'award',
+      title: 'Proven 2026 Outcomes',
+      description:
+        'Celebrated batch results with 12 featured toppers scoring 90%+ and a highest score of 98.3%.',
+    },
+  ],
+
+  faqs: [
+    {
+      id: 'courses',
+      question: 'Which classes and subjects are taught at Computer Center?',
+      answer:
+        'Classes cover Computer Application for Class 11 & Class 12 students, along with Computer-related subjects for B.Com students.',
+    },
+    {
+      id: 'teaching',
+      question: 'Who teaches the classes and what is the teaching style?',
+      answer:
+        'All batches are personally taught by Debalina Mondal (Sneha di). Lessons connect theory directly with practical examples, focusing on step-by-step understanding rather than rote learning.',
+    },
+    {
+      id: 'location',
+      question: 'Where is the center located in Kolkata?',
+      answer:
+        '102, Nimu Goswami Ln, Ahiritola, Beniatola, Kolkata, West Bengal 700005. You can open exact directions on Google Maps directly from the Visit & Contact section.',
+    },
+    {
+      id: 'inquiry',
+      question: 'How can students or parents check batch timings and admissions?',
+      answer:
+        'Call Sneha di directly at +91 98041 84626 or use the Quick Inquiry builder on this page to send a pre-filled WhatsApp message in one click.',
     },
   ],
 };
@@ -43,28 +129,35 @@ export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encode
   centerInfo.address
 )}`;
 
+export const getMapsEmbedUrl = (satellite = false) =>
+  `https://maps.google.com/maps?q=${encodeURIComponent(
+    centerInfo.address
+  )}&t=${satellite ? 'k' : ''}&z=16&ie=UTF8&iwloc=&output=embed`;
+
+export const creatorPromo = {
+  abhishek: {
+    name: 'Abhishek',
+    role: 'Original Creator',
+    githubUrl: 'https://github.com/Abhishek2187',
+    githubHandle: 'Abhishek2187',
+    instagramUrl: 'https://www.instagram.com/its__mr___abhishek',
+    instagramHandle: '@its__mr___abhishek',
+  },
+  anubhav: {
+    name: 'Anubhav',
+    role: 'Web UI & Promotion',
+    githubUrl: 'https://github.com/Anubhav2321',
+    githubHandle: 'Anubhav2321',
+    instagramUrl: 'https://www.instagram.com/r.d.x___anubhav',
+    instagramHandle: '@r.d.x___anubhav',
+  },
+};
+
 export const navLinks = [
-  { href: '#home', label: 'Home' },
+  { href: '#results', label: 'Toppers' },
   { href: '#courses', label: 'Courses' },
-  { href: '#teacher', label: 'Teacher' },
-  { href: '#quotes', label: 'Quotes' },
+  { href: '#lab', label: 'Live Lab' },
+  { href: '#teacher', label: 'Mentor' },
   { href: '#gallery', label: 'Gallery' },
   { href: '#contact', label: 'Contact' },
-];
-
-// Floating technology icons. Logos load from the devicon CDN; if the
-// request fails (for example offline), the short label is shown instead.
-const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons';
-
-export const floatingIcons = [
-  { name: 'Python', label: 'PY', icon: `${DEVICON}/python/python-original.svg`, color: '#facc15', left: 4, top: 14, duration: 9, delay: 0 },
-  { name: 'HTML5', label: 'HTML', icon: `${DEVICON}/html5/html5-original.svg`, color: '#fb923c', left: 90, top: 10, duration: 11, delay: 1.2 },
-  { name: 'CSS3', label: 'CSS', icon: `${DEVICON}/css3/css3-original.svg`, color: '#38bdf8', left: 10, top: 72, duration: 10, delay: 2.1 },
-  { name: 'JavaScript', label: 'JS', icon: `${DEVICON}/javascript/javascript-original.svg`, color: '#fde047', left: 84, top: 64, duration: 12, delay: 0.7 },
-  { name: 'SQL (MySQL)', label: 'SQL', icon: `${DEVICON}/mysql/mysql-original.svg`, color: '#60a5fa', left: 46, top: 88, duration: 10.5, delay: 3 },
-  { name: 'React', label: 'React', icon: `${DEVICON}/react/react-original.svg`, color: '#67e8f9', left: 94, top: 36, duration: 13, delay: 1.8 },
-  { name: 'Java', label: 'Java', icon: `${DEVICON}/java/java-original.svg`, color: '#f87171', left: 2, top: 40, duration: 9.5, delay: 2.6 },
-  { name: 'Node.js', label: 'Node', icon: `${DEVICON}/nodejs/nodejs-original.svg`, color: '#4ade80', left: 42, top: 8, duration: 11.5, delay: 0.4 },
-  { name: 'Git', label: 'Git', icon: `${DEVICON}/git/git-original.svg`, color: '#fb7185', left: 70, top: 92, duration: 10, delay: 3.4 },
-  { name: 'Linux', label: 'Linux', icon: `${DEVICON}/linux/linux-original.svg`, color: '#fbbf24', left: 22, top: 22, duration: 12.5, delay: 1.5 },
 ];
