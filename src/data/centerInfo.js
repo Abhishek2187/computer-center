@@ -138,6 +138,7 @@ export const creatorPromo = {
   abhishek: {
     name: 'Abhishek',
     role: 'Original Creator',
+    tagline: 'Original Computer Center web foundation & codebase.',
     githubUrl: 'https://github.com/Abhishek2187',
     githubHandle: 'Abhishek2187',
     instagramUrl: 'https://www.instagram.com/its__mr___abhishek',
@@ -145,7 +146,8 @@ export const creatorPromo = {
   },
   anubhav: {
     name: 'Anubhav',
-    role: 'Web UI & Promotion',
+    role: 'UI Architect & Promotion',
+    tagline: 'Crafted this Liquid Glass UI — want a standout website like this? Let’s build yours.',
     githubUrl: 'https://github.com/Anubhav2321',
     githubHandle: 'Anubhav2321',
     instagramUrl: 'https://www.instagram.com/r.d.x___anubhav',

@@ -33,7 +33,7 @@ function CreatorCard({ person, accent = 'default' }) {
   const isPromo = accent === 'promo';
 
   return (
-    <div className="creator-card liquid-glass">
+    <div className={`creator-card liquid-glass ${isPromo ? 'is-promo' : ''}`}>
       <div className="creator-head">
         <div className="creator-identity">
           {isPromo ? (
@@ -45,6 +45,10 @@ function CreatorCard({ person, accent = 'default' }) {
         </div>
         <span className={`promo-tag ${isPromo ? 'gold' : ''}`}>{person.role}</span>
       </div>
+
+      {person.tagline && (
+        <p className={`creator-tagline ${isPromo ? 'is-flex' : ''}`}>{person.tagline}</p>
+      )}
 
       <div className="creator-links">
         <a
