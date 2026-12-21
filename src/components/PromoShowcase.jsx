@@ -14,8 +14,10 @@ import { setActiveCourse } from '../store/uiSlice';
 const AD_CARDS = [
   {
     id: 'class-11-12',
-    image: promoCoding,
-    imageAlt: 'Computer workstation displaying structured code blocks for Class 11–12 learners',
+    image:
+      'https://images.unsplash.com/photo-1508830524289-0adcbe822b40?auto=format&fit=crop&w=1000&q=80',
+    fallbackImage: promoCoding,
+    imageAlt: 'Laptop displaying computer code beside pens on a study desk for Class 11–12 learners',
     eyebrow: 'Admissions Open',
     level: 'Class 11 & 12',
     headline: 'Master Computer Application With Real Clarity',
@@ -26,8 +28,10 @@ const AD_CARDS = [
   },
   {
     id: 'bcom',
-    image: promoCommerce,
-    imageAlt: 'Minimalist desktop setup showing commerce charts and data tables for B.Com students',
+    image:
+      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80',
+    fallbackImage: promoCommerce,
+    imageAlt: 'Laptop screen displaying business charts, metrics, and commerce analytics tables',
     eyebrow: 'Undergraduate Batch',
     level: 'B.Com Computer',
     headline: 'Practical Computer & IT Skills for Commerce',
@@ -77,6 +81,11 @@ export default function PromoShowcase() {
                   alt={card.imageAlt}
                   className="promo-media-img"
                   decoding="async"
+                  onError={(event) => {
+                    if (event.currentTarget.dataset.fallbackApplied) return;
+                    event.currentTarget.dataset.fallbackApplied = '1';
+                    event.currentTarget.src = card.fallbackImage;
+                  }}
                 />
                 <div className="promo-media-scrim" />
                 <div className="promo-media-badges">
