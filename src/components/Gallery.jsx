@@ -2,7 +2,6 @@ import { useDispatch } from 'react-redux';
 import { Camera, Heart, Maximize2 } from 'lucide-react';
 import { openPhoto } from '../store/gallerySlice';
 import { photos } from '../data/photos';
-import Lightbox from './Lightbox';
 
 export default function Gallery() {
   const dispatch = useDispatch();
@@ -39,7 +38,7 @@ export default function Gallery() {
                   photo.isTeacher ? 'is-portrait' : ''
                 }`}
               >
-                <img src={photo.src} alt={photo.alt} loading="lazy" />
+                <img src={photo.src} alt={photo.alt} decoding="async" />
 
                 <span className={`photo-tag ${photo.isTeacher ? 'teacher' : ''}`}>
                   {photo.isTeacher && <Heart size={12} fill="currentColor" />}
@@ -58,8 +57,6 @@ export default function Gallery() {
           ))}
         </div>
       </div>
-
-      <Lightbox />
     </section>
   );
 }

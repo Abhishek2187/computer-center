@@ -12,6 +12,7 @@ import Gallery from './components/Gallery';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import QuickBar from './components/QuickBar';
+import Lightbox from './components/Lightbox';
 
 export default function App() {
   useEffect(() => {
@@ -57,6 +58,7 @@ export default function App() {
         </main>
         <Footer />
         <QuickBar />
+        <Lightbox />
       </div>
     </>
   );

@@ -25,7 +25,7 @@ export default function Teacher() {
 
         <div className="teacher-panel liquid-glass-elevated">
           <div className="teacher-photo-box">
-            <img src={teacherPhoto.src} alt={teacherPhoto.alt} loading="lazy" />
+            <img src={teacherPhoto.src} alt={teacherPhoto.alt} decoding="async" />
             <div className="teacher-photo-tag">
               <span>Known warmly as <strong>{teacher.nickname}</strong></span>
               <span style={{ color: '#fde68a', fontWeight: 600 }}>Ahiritola</span>

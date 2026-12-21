@@ -81,6 +81,7 @@ export default function Hero() {
                 src={groupPhoto.src}
                 alt={groupPhoto.alt}
                 className="hero-portrait-img hero-group-img"
+                decoding="async"
               />
               <div className="hero-portrait-scrim" />
 
@@ -119,6 +120,7 @@ export default function Hero() {
                   src={toppersPhoto.src}
                   alt={toppersPhoto.alt}
                   className="hero-mini-thumb"
+                  decoding="async"
                 />
                 <span className="hero-mini-copy">
                   <span className="hero-mini-title">2026 Class Toppers Poster</span>

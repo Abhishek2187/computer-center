@@ -80,6 +80,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -118,87 +119,36 @@ a {
   pointer-events: none;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 80% 55% at 15% -5%, rgba(29, 78, 216, 0.24) 0%, transparent 65%),
-    radial-gradient(ellipse 65% 50% at 88% 14%, rgba(14, 116, 144, 0.2) 0%, transparent 62%),
-    radial-gradient(ellipse 70% 55% at 75% 88%, rgba(180, 125, 44, 0.12) 0%, transparent 65%),
-    radial-gradient(ellipse 55% 45% at 12% 82%, rgba(30, 58, 138, 0.2) 0%, transparent 60%),
+    radial-gradient(ellipse 75% 52% at 14% -4%, rgba(37, 99, 235, 0.24) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 48% at 88% 12%, rgba(14, 165, 233, 0.18) 0%, transparent 62%),
+    radial-gradient(ellipse 65% 50% at 76% 88%, rgba(217, 159, 67, 0.13) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 45% at 10% 80%, rgba(30, 58, 138, 0.2) 0%, transparent 60%),
     linear-gradient(180deg, #060911 0%, #090e1a 52%, #070b14 100%);
 }
 
 .ambient-grid {
   position: absolute;
   inset: 0;
-  opacity: 0.032;
+  opacity: 0.03;
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.6) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.6) 1px, transparent 1px);
   background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 25%, #000 20%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 25%, #000 20%, transparent 100%);
-}
-
-.ambient-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.42;
-  will-change: transform;
-}
-
-.ambient-orb-1 {
-  width: 520px;
-  height: 520px;
-  top: -120px;
-  left: -80px;
-  background: radial-gradient(circle, rgba(37, 99, 235, 0.35), transparent 70%);
-  animation: driftSlow 24s ease-in-out infinite;
-}
-
-.ambient-orb-2 {
-  width: 440px;
-  height: 440px;
-  top: 28%;
-  right: -120px;
-  background: radial-gradient(circle, rgba(14, 165, 233, 0.22), transparent 70%);
-  animation: driftSlow 28s ease-in-out infinite reverse;
-}
-
-.ambient-orb-3 {
-  width: 480px;
-  height: 480px;
-  bottom: -140px;
-  left: 32%;
-  background: radial-gradient(circle, rgba(217, 159, 67, 0.16), transparent 70%);
-  animation: driftSlow 32s ease-in-out infinite;
-}
-
-@keyframes driftSlow {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(26px, -22px, 0) scale(1.06);
-  }
 }
 
 /* ---------- Liquid Glass Core Surfaces ---------- */
 .liquid-glass {
   position: relative;
-  background: var(--glass-bg);
+  background: var(--glass-bg), rgba(11, 17, 32, 0.72);
   border: 1px solid var(--glass-border);
-  backdrop-filter: blur(26px) saturate(180%);
-  -webkit-backdrop-filter: blur(26px) saturate(180%);
   box-shadow: var(--glass-shadow);
   border-radius: var(--radius-lg);
 }
 
 .liquid-glass-elevated {
   position: relative;
-  background: var(--glass-bg-elevated);
+  background: var(--glass-bg-elevated), rgba(13, 20, 38, 0.82);
   border: 1px solid rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(30px) saturate(195%);
-  -webkit-backdrop-filter: blur(30px) saturate(195%);
   box-shadow: var(--glass-shadow-hover);
   border-radius: var(--radius-xl);
 }
@@ -347,8 +297,6 @@ a {
   color: var(--text-primary);
   border-color: rgba(255, 255, 255, 0.16);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 }
 
 .btn-glass:hover {
@@ -417,10 +365,10 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  background: rgba(10, 16, 30, 0.68);
+  background: rgba(10, 16, 30, 0.82);
   border: 1px solid rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(28px) saturate(190%);
-  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.22),
     0 18px 40px -12px rgba(2, 6, 23, 0.65);
@@ -675,11 +623,8 @@ a {
   font-size: 0.76rem;
   font-weight: 600;
   color: #fef3c7;
-  background: rgba(10, 16, 30, 0.72);
-  border: 1px solid rgba(230, 184, 106, 0.4);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  animation: floatGentle 5.2s ease-in-out infinite;
+  background: rgba(10, 16, 30, 0.84);
+  border: 1px solid rgba(230, 184, 106, 0.42);
 }
 
 .hero-portrait-overlay {
@@ -689,10 +634,8 @@ a {
   bottom: 14px;
   padding: 14px 16px;
   border-radius: 16px;
-  background: rgba(10, 16, 30, 0.72);
+  background: rgba(10, 16, 30, 0.84);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1099,10 +1042,8 @@ a {
   right: 14px;
   padding: 10px 14px;
   border-radius: 14px;
-  background: rgba(10, 16, 30, 0.76);
+  background: rgba(10, 16, 30, 0.84);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1330,10 +1271,8 @@ a {
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--text-primary);
-  background: rgba(9, 14, 26, 0.72);
+  background: rgba(9, 14, 26, 0.84);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
 }
 
 .photo-tag.teacher {
@@ -1383,13 +1322,11 @@ a {
   position: fixed;
   inset: 0;
   z-index: 120;
-  background: rgba(4, 7, 15, 0.86);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(4, 7, 15, 0.91);
   display: grid;
   place-items: center;
   padding: 20px;
-  animation: fadeSlide 0.24s ease both;
+  animation: fadeSlide 0.2s ease both;
 }
 
 .lightbox-shell {
@@ -1859,10 +1796,8 @@ a {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: rgba(10, 16, 30, 0.78);
+  background: rgba(10, 16, 30, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
   color: var(--text-primary);
   cursor: pointer;
@@ -1881,29 +1816,28 @@ a {
 /* ---------- Scroll Reveal Motion ---------- */
 .reveal-block {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(16px);
   transition:
-    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-block.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 /* ---------- Kinetic Glass Ticker ---------- */
 .ticker-shell {
   border-block: 1px solid rgba(255, 255, 255, 0.09);
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(11, 17, 32, 0.76);
   overflow: hidden;
 }
 
 .ticker-viewport {
   display: flex;
   width: max-content;
+  will-change: transform;
   animation: marqueeScroll 36s linear infinite;
 }
 
@@ -2426,6 +2360,17 @@ a {
   border: 0;
 }
 
+.map-placeholder {
+  height: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
 /* ---------- Footer Promotion Credits ---------- */
 .creators-grid {
   margin-top: 24px;
@@ -2652,10 +2597,10 @@ a {
     gap: 4px;
     padding: 12px;
     border-radius: 18px;
-    background: var(--glass-bg-solid);
+    background: rgba(10, 16, 30, 0.94);
     border: 1px solid rgba(255, 255, 255, 0.16);
-    backdrop-filter: blur(26px);
-    -webkit-backdrop-filter: blur(26px);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
   }
 
@@ -2857,7 +2802,8 @@ a {
     min-height: 44px;
   }
 
-  .map-iframe {
+  .map-iframe,
+  .map-placeholder {
     height: 280px;
   }
 
@@ -2925,10 +2871,10 @@ a {
     padding: 8px;
     padding-bottom: max(8px, env(safe-area-inset-bottom));
     border-radius: 18px;
-    background: rgba(10, 16, 30, 0.88);
+    background: rgba(10, 16, 30, 0.92);
     border: 1px solid rgba(255, 255, 255, 0.18);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
   }
 

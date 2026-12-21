@@ -6,12 +6,20 @@ export default function QuickBar() {
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
-      setShowTop(window.scrollY > 520);
-    };
+    const heroEl = document.getElementById('home');
+    if (!heroEl || typeof IntersectionObserver === 'undefined') {
+      return undefined;
+    }
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setShowTop(!entries[0]?.isIntersecting);
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(heroEl);
+    return () => observer.disconnect();
   }, []);
 
   return (

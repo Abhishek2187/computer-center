@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
   Check,
@@ -40,6 +40,29 @@ export default function Contact() {
   const [note, setNote] = useState('');
   const [copiedKey, setCopiedKey] = useState(null);
   const [satelliteView, setSatelliteView] = useState(false);
+  const [mapReady, setMapReady] = useState(false);
+  const mapWrapRef = useRef(null);
+
+  useEffect(() => {
+    const node = mapWrapRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setMapReady(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setMapReady(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '450px 0px' }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (COURSE_OPTIONS[activeCourseId]) {
@@ -312,15 +335,29 @@ export default function Contact() {
             </div>
           </div>
 
-          <div className="map-frame-wrap">
-            <iframe
-              title="Computer Center Live Map — 102 Nimu Goswami Ln, Ahiritola, Kolkata"
-              src={getMapsEmbedUrl(satelliteView)}
-              className="map-iframe"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
+          <div ref={mapWrapRef} className="map-frame-wrap">
+            {mapReady ? (
+              <iframe
+                title="Computer Center Live Map — 102 Nimu Goswami Ln, Ahiritola, Kolkata"
+                src={getMapsEmbedUrl(satelliteView)}
+                className="map-iframe"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            ) : (
+              <div className="map-placeholder">
+                <MapPin size={22} />
+                <p>Loading Ahiritola Live Map…</p>
+                <button
+                  type="button"
+                  className="btn btn-glass btn-sm"
+                  onClick={() => setMapReady(true)}
+                >
+                  Load Map Now
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </div>

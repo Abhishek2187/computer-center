@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { closePhoto, openPhoto, stepPhoto } from '../store/gallerySlice';
@@ -32,7 +33,7 @@ export default function Lightbox() {
 
   const photo = photos[activeIndex];
 
-  return (
+  return createPortal(
     <div
       className="lightbox"
       role="dialog"
@@ -45,7 +46,7 @@ export default function Lightbox() {
         onClick={(event) => event.stopPropagation()}
       >
         <div className="lightbox-stage">
-          <img src={photo.src} alt={photo.alt} />
+          <img src={photo.src} alt={photo.alt} decoding="async" />
         </div>
 
         <div className="lightbox-bar">
@@ -85,7 +86,7 @@ export default function Lightbox() {
               onClick={() => dispatch(openPhoto(idx))}
               aria-label={`View ${item.caption}`}
             >
-              <img src={item.src} alt="" />
+              <img src={item.src} alt="" decoding="async" />
             </button>
           ))}
         </div>
@@ -99,6 +100,7 @@ export default function Lightbox() {
       >
         <X size={19} />
       </button>
-    </div>
+    </div>,
+    document.body
   );
 }

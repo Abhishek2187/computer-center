@@ -10,23 +10,28 @@ export default function Navbar() {
   const [activeHref, setActiveHref] = useState('#home');
 
   useEffect(() => {
-    const sectionIds = navLinks.map((item) => item.href.slice(1));
-    const handleScroll = () => {
-      const scrollMarker = window.scrollY + 140;
-      let current = '#home';
+    const sectionIds = ['home', ...navLinks.map((item) => item.href.slice(1))];
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
 
-      for (const id of sectionIds) {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= scrollMarker) {
-          current = `#${id}`;
+    if (!sections.length || typeof IntersectionObserver === 'undefined') {
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveHref(`#${entry.target.id}`);
+          }
         }
-      }
-      setActiveHref(current);
-    };
+      },
+      { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+    );
 
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    sections.forEach((sec) => observer.observe(sec));
+    return () => observer.disconnect();
   }, []);
 
   return (
